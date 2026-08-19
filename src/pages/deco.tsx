@@ -1,9 +1,10 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import frame1 from "../assets/frame 1.png";
-import frame2 from "../assets/frame 2.png";
-import frame3 from "../assets/frame 3.png";
-import frame4 from "../assets/frame 4.png";
+import frame1 from "../assets/frame1.png";
+import frame2 from "../assets/frame2.png";
+import frame3 from "../assets/frame3.png";
+import frame4 from "../assets/frame4.png";
+import ohaeng from "../assets/icons/ohaeg2.svg";
 import { supabase } from "../supabase"; // supabase 클라이언트 임포트
 
 export default function DecoPage() {
@@ -109,16 +110,30 @@ export default function DecoPage() {
   };
 
   return (
-    <div className="relative">
-      <div className="flex flex-col items-center justify-center mt-[50px]">
-        <div className="flex items-center justify-center gap-[56px]">
+    <div className="relativ bg-[url('/src/assets/icons/bg.svg')] bg-cover w-screen h-screen gap-20">
+      <img
+        src={ohaeng}
+        alt="ohaeng
+        "
+        className="absolute top-24.5 left-0 object-cover z-0 w-screen"
+      />
+      <div className="relative z-10 flex flex-col items-center justify-center w-screen">
+        <header className="flex items-center justify-between w-full px-6.5 my-6">
+          <p className="text-[20px] text-[#5A81FA] font-nanum-square-neo-400">
+            UMC 10th Demo Day
+          </p>
+          <p className="text-[20px] text-[#5A81FA] font-nanum-square-neo-400">
+            오늘의 터
+          </p>
+        </header>
+        <div className="flex items-center justify-center mt-7 gap-14">
           {/* 왼쪽: 찍은 사진 미리보기 */}
           <div className="mr-8">
-            <img src={previewUrlState} alt="Captured" className="w-[643px]" />
+            <img src={previewUrlState} alt="Captured" className="w-160.75" />
           </div>
 
           {/* 오른쪽: 프레임 선택 영역 */}
-          <div className="flex flex-col gap-3 items-center justify-center border-2 border-[#22C7A9] bg-gray-100 rounded-lg p-4">
+          <div className="flex flex-col gap-3 items-center justify-center">
             <div
               className="cursor-pointer hover:scale-105 transition-transform border-4 border-transparent hover:border-[#FF8FAB] rounded-lg overflow-hidden"
               onClick={() => clickFrame(frame1)}
@@ -147,7 +162,7 @@ export default function DecoPage() {
         </div>
         <button
           onClick={() => handleComplete()}
-          className="flex justify-center items-center w-[288px] h-[75px] px-[11px] py-[17px] rounded-[10px] bg-[#22C7A9] shadow-[0_4px_20px_#92D1C6] text-[30px] text-white font-paperlogy-700"
+          className="mt-4 flex justify-center items-center w-65 h-19 px-4.25 py-2.75 rounded-[60px] bg-[#5A81FA] text-[30px] text-white font-nanum-square-neo-800 shadow-[0_2px_20px_rgba(90,129,250,0.4)]"
         >
           다운 받기
         </button>
@@ -158,8 +173,8 @@ export default function DecoPage() {
         <div className="absolute inset-0 flex items-center justify-center bg-black/60 z-50">
           <div className="text-white text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-white mx-auto mb-4"></div>
-            <p className="text-xl font-bold font-paperlogy-700">
-              타밍고와 데모데이 추억 사진 만드는 중...
+            <p className="text-xl font-bold font-nanum-square-neo-700">
+              오늘의 터와 데모데이 추억 사진 만드는 중...
             </p>
           </div>
         </div>

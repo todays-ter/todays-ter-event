@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import Webcam from "react-webcam";
 import { useRef, useCallback } from "react";
 
+import ohaeng from "../assets/icons/ohaeg2.svg";
 import camera from "../assets/icons/camera.svg";
 
 export default function ShootingPage() {
@@ -58,22 +59,40 @@ export default function ShootingPage() {
     };
   }, [navigate]);
   return (
-    <div className="flex flex-col items-center justify-center mt-[101px]">
-      <Webcam
-        audio={false}
-        height={443}
-        mirrored={true}
-        ref={webcamRef}
-        screenshotFormat="image/jpeg"
-        width={619}
-        videoConstraints={videoConstraints}
+    <div className="flex flex-col items-center justify-start bg-[url('/src/assets/icons/bg.svg')] bg-cover w-screen h-screen gap-20">
+      <img
+        src={ohaeng}
+        alt="ohaeng
+        "
+        className="absolute top-24.5 left-0 object-cover z-0 w-screen"
       />
-      <button
-        onClick={capture}
-        className="mt-[59px] flex items-center justify-center w-[128px] h-[75px] px-[17px] py-[11px] bg-[#FF8FAB] rounded-[30px] shadow-[0_4px_20px_#92D1C6]"
-      >
-        <img src={camera} alt="Camera Icon" />
-      </button>
+      <div className="relative z-10 flex flex-col items-center justify-center w-screen ">
+        <header className="flex items-center justify-between w-full px-6.5 my-6">
+          <p className="text-[20px] text-[#5A81FA] font-nanum-square-neo-400">
+            UMC 10th Demo Day
+          </p>
+          <p className="text-[20px] text-[#5A81FA] font-nanum-square-neo-400">
+            오늘의 터
+          </p>
+        </header>
+        <div className="flex flex-col items-center justify-center mt-20">
+          <Webcam
+            audio={false}
+            height={443}
+            mirrored={true}
+            ref={webcamRef}
+            screenshotFormat="image/jpeg"
+            width={619}
+            videoConstraints={videoConstraints}
+          />
+          <button
+            onClick={capture}
+            className="mt-14.75 flex items-center justify-center w-30 h-19 px-4.25 py-2.75 bg-[#5A81FA] rounded-[60px] shadow-[0_2px_20px_rgba(90,129,250,0.4)]"
+          >
+            <img src={camera} alt="Camera Icon" />
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

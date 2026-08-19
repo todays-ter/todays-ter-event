@@ -1,10 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
-import CountUp from "react-countup";
 
-import logo from "../assets/icons/logo.svg";
-
-import { getParticipantCount } from "../supabase"; // 참가자 수 가져오는 함수 임포트
+import backgroundImage from "../assets/icons/circle.svg";
+import ohaeng from "../assets/icons/ohaeg.svg";
 
 export default function StartPage() {
   const navigate = useNavigate();
@@ -13,35 +10,30 @@ export default function StartPage() {
     navigate("/shooting");
   };
 
-  const [count, setCount] = useState<number>(0);
-
-  useEffect(() => {
-    const fetchCount = async () => {
-      const total = await getParticipantCount();
-      setCount(total);
-    };
-    fetchCount();
-  }, []);
-
   return (
-    <div className="flex flex-col items-center justify-start h-screen mt-14">
-      <img src={logo} alt="logo" className="w-120 mb-8" />
-      <p className="text-[#22C7A9] font-paperlogy-700 text-[20px] mb-4">
-        오늘 &nbsp;
-        <span className="text-[#FF8FAB] text-[26px]">
-          <CountUp end={count} duration={2.5} useEasing={true} />
-        </span>
-        명이 <span className="text-[#FF8FAB]">타밍고 스냅</span>으로 추억을
-        남겼어요! <br />
-        당신도 <span className="text-[#FF8FAB]">타밍고 스냅</span>으로{" "}
-        <span className="text-[#FF8FAB]">특별한 순간</span>을 기록해보세요!
-      </p>
-      <button
-        onClick={handleStart}
-        className="mt-[55px] flex justify-center items-center w-[288px] h-[75px] px-[11px] py-[17px] rounded-[10px] bg-[#22C7A9] shadow-[0_4px_20px_#92D1C6] text-[30px] text-white font-paperlogy-700"
-      >
-        시작하기
-      </button>
+    <div className="relative flex flex-col bg-[#27292B] items-center justify-start w-screen h-screen">
+      <img
+        src={backgroundImage}
+        alt="background"
+        className="absolute -top-15 left-0 object-cover z-0 w-screen"
+      />
+      <div className="relative z-10 flex flex-col items-center justify-center mt-45">
+        <div className="flex flex-col items-center justify-center gap-3">
+          <p className="text-[24px] text-[#5A81FA] font-nanum-square-neo-700">
+            사주 기반 장소 추천 서비스
+          </p>
+          <p className="text-[64px] text-[#5A81FA] font-nanum-square-neo-800">
+            오늘의 터
+          </p>
+        </div>
+        <img src={ohaeng} alt="ohaeng" className="mt-6" />
+        <button
+          onClick={handleStart}
+          className="mt-29 flex justify-center items-center w-65 h-19 px-4.25 py-2.75 rounded-[60px] bg-[#5A81FA] text-[30px] text-white font-nanum-square-neo-800 shadow-[0_2px_20px_rgba(90,129,250,0.4)]"
+        >
+          시작하기
+        </button>
+      </div>
     </div>
   );
 }
